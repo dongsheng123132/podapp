@@ -141,6 +141,9 @@ export class Pet {
   /** 切到一个常驻状态。 */
   set(state: PetState) {
     if (ONE_SHOT.has(state)) return this.once(state);
+    // 拖动时同一个方向每秒可能上报几百次。每次都重启定时器会把宠物钉在
+    // 第 0 帧，还制造无意义的 DOM/定时器工作；只有状态真变了才重播。
+    if (this.resting === state && this.current === state) return;
     this.resting = state;
     this.play(state);
   }

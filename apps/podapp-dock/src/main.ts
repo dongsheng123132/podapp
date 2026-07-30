@@ -166,6 +166,45 @@ type DragSession = {
 };
 
 let dragSession: DragSession | null = null;
+let queuedDragMove: { session: DragSession; x: number; y: number } | null = null;
+let dragMoveFrame = 0;
+
+function flushDragMove() {
+  dragMoveFrame = 0;
+  const move = queuedDragMove;
+  queuedDragMove = null;
+  if (!move || dragSession !== move.session) return;
+  move.session.lastMove = appWindow
+    .setPosition(new PhysicalPosition(move.x, move.y))
+    .catch(warn);
+}
+
+function queueDragMove(session: DragSession, x: number, y: number) {
+  // 鼠标事件可以远快于屏幕刷新（尤其是 500/1000 Hz 鼠标）。每个事件都走
+  // Tauri IPC 会排成长队；这里只留最新坐标，并且每个显示帧最多移动一次。
+  queuedDragMove = { session, x, y };
+  if (!dragMoveFrame) dragMoveFrame = requestAnimationFrame(flushDragMove);
+}
+
+async function flushPendingDragMove(session: DragSession) {
+  if (dragMoveFrame) {
+    cancelAnimationFrame(dragMoveFrame);
+    dragMoveFrame = 0;
+  }
+  const move = queuedDragMove;
+  queuedDragMove = null;
+  if (move?.session === session) {
+    session.lastMove = appWindow
+      .setPosition(new PhysicalPosition(move.x, move.y))
+      .catch(warn);
+  }
+  await session.lastMove;
+}
+
+async function waitForTwoPaints() {
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+}
 
 function allSkins() {
   const byId = new Map<string, DockSkin>();
@@ -499,9 +538,7 @@ function continuePointerDrag(event: PointerEvent) {
   const x = Math.round(session.originX + dx * session.scale);
   const y = Math.round(session.originY + dy * session.scale);
   cachedWindow = { x, y, scale: session.scale, ready: true };
-  session.lastMove = appWindow
-    .setPosition(new PhysicalPosition(x, y))
-    .catch(warn);
+  queueDragMove(session, x, y);
 }
 
 async function endPointerDrag(event: PointerEvent) {
@@ -517,10 +554,10 @@ async function endPointerDrag(event: PointerEvent) {
     return;
   }
   try {
-    await session.lastMove;
+    await flushPendingDragMove(session);
     // WebView 的 Promise 表示移动请求已送达，不保证 Windows 已更新 GetWindowRect。
     // 等两个合成帧再读，避免把松手前的旧坐标拿去做磁吸判断。
-    await new Promise((resolve) => window.setTimeout(resolve, 34));
+    await waitForTwoPaints();
     const position = await appWindow.outerPosition();
     const result = await invoke<DockPlacement>("dock_finish_drag", {
       x: position.x,
