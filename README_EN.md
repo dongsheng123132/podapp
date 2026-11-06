@@ -4,6 +4,8 @@
 
 # PodApp · 泊舟
 
+**Author / Maintainer：贺去病 (He Fangsheng / Dosen) · [hequbing.com](https://www.hequbing.com)**
+
 **AI generates. PodApp finishes.**
 
 A narrow strip that clings beside Codex. Drop what AI made into it, pick a **deterministic action**,

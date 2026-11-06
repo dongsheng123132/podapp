@@ -4,6 +4,8 @@
 
 # 泊舟 AI 小程序 · PodApp
 
+作者 / Author：贺去病（贺方升 / Dosen）· [hequbing.com](https://www.hequbing.com)
+
 **AI 负责生成，PodApp 负责完成。**
 
 一条贴在 Codex 旁边的窄条。把 AI 生成的东西拖进去，选一个**确定性动作**，看预览、确认、拿结果。
