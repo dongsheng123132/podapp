@@ -4,7 +4,7 @@
 
 # 泊舟 AI 小程序 · PodApp
 
-作者 / Author：He Fangsheng (贺方升 / 贺去病; Dosen)· [hequbing.com](https://www.hequbing.com)
+作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen)· [hequbing.com](https://www.hequbing.com)
 
 **AI 负责生成，PodApp 负责完成。**
 

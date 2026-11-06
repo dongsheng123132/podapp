@@ -4,7 +4,7 @@
 
 # PodApp · 泊舟
 
-**Author / Maintainer：He Fangsheng (贺方升 / 贺去病; Dosen) · [hequbing.com](https://www.hequbing.com)**
+**Author / Maintainer：He Fangsheng (贺方升 / 贺去病; also known as Dosen) · [hequbing.com](https://www.hequbing.com)**
 
 **AI generates. PodApp finishes.**
 
