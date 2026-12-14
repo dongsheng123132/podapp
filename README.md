@@ -6,6 +6,8 @@
 
 作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen)· [hequbing.com](https://www.hequbing.com)
 
+本项目的官网卡片：[泊舟 AI 小程序 · PodApp](https://www.hequbing.com/#p-podapp)
+
 **AI 负责生成，PodApp 负责完成。**
 
 一条贴在 Codex 旁边的窄条。把 AI 生成的东西拖进去，选一个**确定性动作**，看预览、确认、拿结果。
@@ -224,3 +226,13 @@ npx podapp pack my-pod       # 出一个 .pod，双击安装
 运行时 Apache-2.0（见 [LICENSE](./LICENSE)）。
 两份 AI GUI 宣言文本采用 CC BY 4.0，便于签署、翻译和传播。
 PodApp 名称与小船 Logo 属商标，代码许可不覆盖它们 —— 见 [TRADEMARK.md](./TRADEMARK.md)。
+
+<!-- xlink:related -->
+
+## 相关项目
+
+- [CliFleet](https://github.com/dongsheng123132/clifleet): 原名 OpenCodex。以项目文件夹为起点，在同一工作台分屏运行 AI 编程终端；轻量原生桌面应用，持续迭代中。
+- [U-Link Core](https://github.com/dongsheng123132/u-link-core): 开源自托管的远程执行层：目标机主动出站连自己的 relay，CLI/JSON/MCP 与桌面端可跑命令、传文件、看屏幕并留审计。设备密钥配对、审批后上线。
+- [影核 · ActionParity](https://github.com/dongsheng123132/action-parity): 让 GUI、CLI、MCP 与 API 调用同一个无界面动作核心。开放规范、SDK 与可执行示例一起维护。
+
+全部项目见[官网项目索引](https://www.hequbing.com/#p-podapp)。
