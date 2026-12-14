@@ -6,7 +6,7 @@
 
 作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen)· [hequbing.com](https://www.hequbing.com)
 
-本项目的官网卡片：[泊舟 AI 小程序 · PodApp](https://www.hequbing.com/#p-podapp)
+本项目在官网的专页：[泊舟 AI 小程序 · PodApp](https://www.hequbing.com/projects/podapp)
 
 **AI 负责生成，PodApp 负责完成。**
 
@@ -235,4 +235,3 @@ PodApp 名称与小船 Logo 属商标，代码许可不覆盖它们 —— 见 [
 - [U-Link Core](https://github.com/dongsheng123132/u-link-core): 开源自托管的远程执行层：目标机主动出站连自己的 relay，CLI/JSON/MCP 与桌面端可跑命令、传文件、看屏幕并留审计。设备密钥配对、审批后上线。
 - [影核 · ActionParity](https://github.com/dongsheng123132/action-parity): 让 GUI、CLI、MCP 与 API 调用同一个无界面动作核心。开放规范、SDK 与可执行示例一起维护。
 
-全部项目见[官网项目索引](https://www.hequbing.com/#p-podapp)。
